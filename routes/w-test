@@ -1,0 +1,94 @@
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', function () {
+        $user = Auth::user();
+        if ($user->role === 'Super_admin') {
+            return view('superAdmin.profileA');
+        } else {
+            return view('layouts.nav.profile');
+        }
+    })->name('profile');
+
+    // Route profil (alias pour compatibilité)
+    Route::get('/profil', function () {
+        return redirect()->route('profile');
+    })->name('profil');
+});
+
+// Routes pour la création, affichage.... - AVEC VÉRIFICATION MANUELLE
+Route::middleware(['auth'])->group(function () {
+
+    // Routes pour le dashboard admin avec structure superAdmin.dashboard.*
+    Route::prefix('admin')->name('admin.')->group(function () {
+        // CRUD Écoles avec les noms de routes demandés
+        Route::get('/create', function () {
+            $user = Auth::user();
+            if ($user->role !== 'Super_admin') {
+                abort(403, 'Accès refusé');
+            }
+            return app(AdminDashboardController::class)->create();
+        })->name('create');
+
+        Route::post('/store', function (EcoleRequest $request) {
+    $user = Auth::user();
+    if ($user->role !== 'Super_admin') {
+        abort(403, 'Accès refusé');
+    }
+    return app(AdminDashboardController::class)->store($request);
+})->name('store');
+
+        Route::get('/{ecole}/show', function ($ecole) {
+            $user = Auth::user();
+            if ($user->role !== 'Super_admin') {
+                abort(403, 'Accès refusé');
+            }
+
+            $ecole = \App\Models\Ecole::findOrFail($ecole); // <- conversion ID → modèle
+            return app(\App\Http\Controllers\AdminDashboardController::class)->show($ecole);
+        })->name('show');
+
+        // Edit
+        Route::get('/{ecole}/edit', function ($ecole) {
+            $user = Auth::user();
+            if ($user->role !== 'Super_admin') {
+                abort(403, 'Accès refusé');
+            }
+            return app(AdminDashboardController::class)->edit($ecole);
+        })->name('edit');
+
+        // Update
+        Route::put('/{ecole}', function ($ecole) {
+            $user = Auth::user();
+            if ($user->role !== 'Super_admin') {
+                abort(403, 'Accès refusé');
+            }
+            return app(AdminDashboardController::class)->update(request(), $ecole);
+        })->name('update');
+
+        Route::delete('/{ecole}', function ($ecole) {
+            $user = Auth::user();
+            if ($user->role !== 'Super_admin') {
+                abort(403, 'Accès refusé');
+            }
+            return app(AdminDashboardController::class)->destroy($ecole);
+        })->name('destroy');
+
+
+        // Route pour changer le status
+        Route::patch('/{ecole}/status', function ($ecole) {
+            $user = Auth::user();
+            if ($user->role !== 'Super_admin') {
+                abort(403, 'Accès refusé');
+            }
+            return app(AdminDashboardController::class)->updateStatus(request(), $ecole);
+        })->name('updateStatus');
+    });
+
+    // Route pour la liste (selon votre structure existante)
+    Route::get('/dashboard/list', function () {
+        $user = Auth::user();
+        if ($user->role !== 'Super_admin') {
+            abort(403, 'Accès refusé');
+        }
+        return app(AdminDashboardController::class)->lists(request());
+    })->name('dashbaord.list');
+});

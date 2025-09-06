@@ -1,0 +1,18 @@
+@import "res/assets/img/favicon.png";
+@import "res/assets/plugins/bootstrap/css/bootstrap.min.css";
+@import "res/assets/plugins/feather/feather.css";
+@import "res/assets/plugins/icons/flags/flags.css";
+@import "res/assets/plugins/fontawesome/css/fontawesome.min.css";
+@import "res/assets/plugins/fontawesome/css/all.min.css";
+@import "res/assets/css/style.css";
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400;1,500;1,700&display=swap"rel="stylesheet');
+
+.error-box {
+    background-color: rgba(255, 0, 25, 0.15);
+    color: #b02a37;
+    border: 1px solid #f5c2c7;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
